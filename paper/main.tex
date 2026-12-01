@@ -58,7 +58,7 @@ The model bound is
 \kB\Tlin<C\sqrt{\rho}.
 \end{equation}
 
-The centered coefficient is $\Ccent=0.1860593214$; the broader causal Harnack coefficient is $\Ccaus=0.1887345454$. The sharp scalar reference is $\Cinf=0.1827262478$ (exact expressions are in Table~\ref{tab:constants}).
+The centered coefficient is $\Ccent\approx0.1860593214$; the broader causal Harnack coefficient is $\Ccaus\approx0.1887345454$. The sharp scalar reference is $\Cinf\approx0.1827262478$ (exact expressions are in Table~\ref{tab:constants}).
 
 Here $M=20$ is the tail cutoff, $n,k$ are reflected-frequency indices, and $\dstar$ is the per-coordinate reserve.
 
@@ -68,7 +68,7 @@ Table~\ref{tab:overview} summarizes the results; Figure~\ref{fig:cascade} sketch
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.84\linewidth]{figures/cascade-schematic.pdf}
-\caption{The two-stage allocation works on reflected-frequency pairs. With $M=20$, Stage 1 uses $(1,k)$ and $(k,1)$ for $2\leq k\leq20$ to stabilize the first tail mode $n=1$. Stage 0 treats head--tail pairs while reserving $\dstar$ per coordinate; the $(0,0)$ head is tested by an exact $2\times2$ determinant, and a reflected cross-term bound controls the remaining tail pairs. Source: \texttt{paper/figures/build\_figures.py} and proof structure in Appendix~\ref{sec:reduction}. Schematic, not data.}\label{fig:cascade}
+\caption{The two-stage allocation works on reflected-frequency pairs. With $M=20$, Stage 1 uses $(1,k)$ and $(k,1)$ for $2\leq k\leq20$ to stabilize the first tail mode $n=1$. Stage 0 treats head-tail pairs while reserving $\dstar$ per coordinate; the $(0,0)$ head is tested by an exact $2\times2$ determinant, and a reflected cross-term bound controls the remaining tail pairs. Source: \texttt{paper/figures/build\_figures.py} and proof structure in Appendix~\ref{sec:proof}. Schematic, not data.}\label{fig:cascade}
 \end{figure}
 \clearpage
 \section*{Results at a glance}
@@ -183,7 +183,7 @@ $U$ & $\sqrt{6466219/3576050}/(2\pi)$ & $0.2140146706$ & $17.12\%$ \\
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.84\linewidth]{figures/ceiling-coefficients.pdf}
-\caption{Equation~\eqref{eq:overview-ceiling} is plotted at the sharp scalar reference $\Cinf=0.1827262478$, centered coefficient $\Ccent=\sqrt{41/30}/(2\pi)=0.1860593214$, and causal Harnack coefficient $\Ccaus=\sqrt{45/32}/(2\pi)=0.1887345454$. Source: exact constants in Table~\ref{tab:constants}, \texttt{paper/main.tex}; plotted model ceilings, not measurements.}\label{fig:ceilings}
+\caption{Equation~\eqref{eq:overview-ceiling} is plotted at the sharp scalar reference $\Cinf\approx0.1827262478$, centered coefficient $\Ccent=\sqrt{41/30}/(2\pi)\approx0.1860593214$, and causal Harnack coefficient $\Ccaus=\sqrt{45/32}/(2\pi)\approx0.1887345454$. Source: exact constants in Table~\ref{tab:constants}, \texttt{paper/main.tex}; plotted model ceilings, not measurements.}\label{fig:ceilings}
 \end{figure}
 
 \begin{remark}
