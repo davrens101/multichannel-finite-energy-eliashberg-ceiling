@@ -1,6 +1,9 @@
 \documentclass[10pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{array}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -23,7 +26,11 @@
 \newcommand{\Croute}{C_{\mathrm{route}}}
 
 \title{Moment-norm ceilings $\sqrt{41/30}/(2\pi)$ and $\sqrt{45/32}/(2\pi)$\\ for multichannel Eliashberg branches}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{November 2026}
 
 \begin{document}
@@ -38,6 +45,54 @@ Article DOI: \DOI{10.5281/zenodo.24380829}\\
 Supplement DOI: \DOI{10.5281/zenodo.24380827}\\
 Source repository: \url{https://github.com/SuperMatics-Inc/multichannel-finite-energy-eliashberg-ceiling}
 \end{center}
+
+\clearpage
+\section{Overview}\label{sec:overview}
+
+The question is whether unequal, energy-dependent channel densities can lift the linear pairing onset above the sharp scalar ceiling. Pairing strength and normal-state cost need not scale together across channels, so the scalar result does not settle the multichannel case. Under the stated hypotheses, the paper proves ceilings 1.82\% above the scalar value for centered normal branches and 3.29\% above it for a broader causal Harnack class.
+
+Here $\mathcal M$ is the glue-moment matrix and $\rho=\|\mathcal M\|$ its operator norm.
+
+The model bound is
+\begin{equation}\label{eq:overview-ceiling}
+\kB\Tlin<C\sqrt{\rho}.
+\end{equation}
+
+The centered coefficient is $\Ccent=0.1860593214$; the broader causal Harnack coefficient is $\Ccaus=0.1887345454$. The sharp scalar reference is $\Cinf=0.1827262478$ (exact expressions are in Table~\ref{tab:constants}).
+
+Here $M=20$ is the tail cutoff, $n,k$ are reflected-frequency indices, and $\dstar$ is the per-coordinate reserve.
+
+\paragraph{Scope.} The theorem assumes the finite-channel model and all density-of-states, vertex, glue, reflected-branch, centered-width or causal-Harnack, and normal-kernel conditions in Section~\ref{sec:setting}. The row bound may vary with temperature; it limits the model's normal-branch linear instability, not a material transition temperature. Vertex corrections, competing orders, and synthesis lie outside scope; no material claim is made.
+
+Table~\ref{tab:overview} summarizes the results; Figure~\ref{fig:cascade} sketches the proof route. Appendix~\ref{sec:reduction} gives the reduction; finite checks cover identities and rational budgets only, not the infinite operator estimates.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/cascade-schematic.pdf}
+\caption{The two-stage allocation works on reflected-frequency pairs. With $M=20$, Stage 1 uses $(1,k)$ and $(k,1)$ for $2\leq k\leq20$ to stabilize the first tail mode $n=1$. Stage 0 treats head--tail pairs while reserving $\dstar$ per coordinate; the $(0,0)$ head is tested by an exact $2\times2$ determinant, and a reflected cross-term bound controls the remaining tail pairs. Source: \texttt{paper/figures/build\_figures.py} and proof structure in Appendix~\ref{sec:reduction}. Schematic, not data.}\label{fig:cascade}
+\end{figure}
+\clearpage
+\section*{Results at a glance}
+
+\begin{table}[H]
+\centering
+\small
+\caption{Results at a glance, using the status words of the paper.}
+\label{tab:overview}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\hline
+Result & Conditions & Status & Location\\
+\hline
+$\kB\Tlin<C\sqrt{\rho}$; centered $C=\sqrt{41/30}/(2\pi)\approx0.1860593214$; causal $C=\sqrt{45/32}/(2\pi)\approx0.1887345454$ & Finite channel set; $\eta_x>0$; measurable $0\le N_x(\xi)\le N_{\max,x}=\eta_x$; energy-independent radial vertices.\newline Glue: reciprocal nonnegative measures $d\mathfrak m_{xy}(E)=d\mathfrak m_{yx}(E)$ on $E\in(0,\infty)$, moment matrix $\mathcal M_{xy}=\int d\mathfrak m_{xy}$ acting on $\ell^2(\eta)$, with $0<\rho=\|\mathcal M\|<\infty$.\newline Branch: actual positive reflected solution of the matched imaginary-axis normal equation; every normal-kernel row, including zero transfer, has finite $R(\tau)$ at each tested $\tau$, not necessarily uniformly.\newline Allowed modifications: odd-folded nonnegative normal excess; bounded pairing kernel entrywise dominated by the nonnegative attractive envelope; harmless positive semidefinite static pairing-only subtraction; any symmetry reduction preserves the normal propagator and envelope sector.\newline All $n,m\ge0$, $w_n=2n+1$, and $s_{n,x}\ge w_n$. Centered: even $N_x$, $\ell_{n,x}=0$, $s_{n,x}/w_n$ nonincreasing, and $w_ns_{n,x}$ nondecreasing.\newline Causal class (no evenness or width-cone assumption): $F_x=g_x\circ Z_x$, with $g_x$ the normalized-DOS Herglotz transform (real subtraction if needed) and $Z_x$ mapping the upper half-plane into itself; $0\le b_{m,x}\le1$ and for each $m\ge1$, $b_{0,x}/w_m\le b_{m,x}\le w_mb_{0,x}$ and $w_mb_{0,x}-(w_m-1)\le b_{m,x}\le(b_{0,x}+w_m-1)/w_m$.\newline $\Tlin$ is the supremum of temperatures with a negative linearized pairing stability-form direction on such a branch, or zero if none. & proved & Theorem~\ref{thm:main}\\
+Finite proof checks & Exact rational covers and finite Lean identities only; not the infinite operator estimates & certified & Appendix~\ref{sec:cert}\\
+Soft-limit formula $\kB T_{\rm lin}^{\varepsilon}/\sqrt{\rho}\to\Cinf\sqrt{\mathbf1^\top J\mathbf1/(d\rho)}$; equals $\Cinf$ iff $J\mathbf1=\rho\mathbf1$, and is strictly smaller otherwise; no finite-$\varepsilon$ equality or uniform-bandwidth bound is asserted & $d\ge2$ counting-measure channels; fixed reciprocal entrywise-nonnegative positive-energy measures with $J=\int d\mathfrak m$, $L=\int e^{-2}d\mathfrak m$ finite and $\rho=\|J\|$; connected positive off-diagonal graph of $J$; same retarded interaction in normal and pairing equations, without an instantaneous term; centered even boxes $W_x^\varepsilon=\omega_x\varepsilon^{-p}$ with $\omega_x>0$, $p>1$; every boson energy rescaled $e\mapsto\sqrt{\varepsilon}e$ at fixed moment weight & conditional & Appendix~\ref{sec:soft}\\
+160-entry witnesses at $t=10^{-6}$ force $C_{\rm route}>0.185411$ for centered weights and $C_{\rm route}>0.188201$ on the Harnack relaxation only; these are method floors, not onset lower bounds & Finite-support route for $t,r>0$; centered admissible weights and the Harnack relaxation, not actual causal branches & proved & Appendix~\ref{sec:barrier}\\
+Sharp coupled-channel endpoint & Unequal, energy-dependent channel densities; no endpoint proof closes the open case & open & Appendix~\ref{sec:open}\\
+\hline
+\end{tabular}
+\end{table}
+
+
+
 
 \section{Introduction}
 
@@ -55,9 +110,9 @@ The present paper lowers the constant again. On centered branches it is $\Ccent=
 
 The new ingredient is easiest to explain by what limited the earlier argument. There, the head frequency was completed against each of twenty tail frequencies, using a static share of the normal mass of every tail mode. At the least favourable imbalance between channels the first tail frequency then fell short of its stability threshold $2/9$ as soon as the reserve approached $0.30$, and the method stalled at the reserve $247/1000$. Here the first tail frequency is stabilised first, by its own interactions with the higher tail frequencies, which raises its effective normal mass before the head is touched. Two further changes matter. The head is controlled by an exact determinant criterion in the two unknown head weights, instead of a worst-case reduction to binary masks, and the lower envelope of the centered Poisson weights is used in place of the Harnack lines alone. Together they lift the certified reserve to $317/1000$ on centered branches and $119/400$ on the causal class.
 
-Dolgov and Golubov~\cite{dolgov} showed that, for attractive multiband interactions with nonzero average coupling, treated in the Born approximation, the upper bound on $T_c$ in the superstrong-coupling regime is governed by a partial-density-of-states-weighted average of the coupling moments, and that the larger bound set by the maximal eigenvalue of the moment matrix is not reached. That result is asymptotic and for attractive couplings; it is not a bound over arbitrary matrices. Section~\ref{sec:soft} records a limit statement in the same spirit as an explicit corollary of earlier released work, with its hypotheses stated in full.
+Dolgov and Golubov~\cite{dolgov} showed that, for attractive multiband interactions with nonzero average coupling, treated in the Born approximation, the upper bound on $T_c$ in the superstrong-coupling regime is governed by a partial-density-of-states-weighted average of the coupling moments, and that the larger bound set by the maximal eigenvalue of the moment matrix is not reached. That result is asymptotic and for attractive couplings; it is not a bound over arbitrary matrices. Appendix~\ref{sec:soft} records a limit statement in the same spirit as an explicit corollary of earlier released work, with its hypotheses stated in full.
 
-The plan of the paper is as follows. Section~\ref{sec:setting} fixes the model and states the theorem. Section~\ref{sec:reduction} reduces it to an inequality for one pair of channels at one energy. Section~\ref{sec:proof} proves that inequality, up to a finite computation which Section~\ref{sec:cert} describes. Section~\ref{sec:soft} treats the soft limit, and Section~\ref{sec:barrier} shows how far an inequality of this kind can take the method. Section~\ref{sec:open} states what remains open, and Section~\ref{sec:repro} explains how to replay the certificates.
+The paper is organised as follows. Section~\ref{sec:setting} fixes the model and states the theorem. Appendices~\ref{sec:reduction} and~\ref{sec:proof} give the reduction and its proof; Appendix~\ref{sec:cert} describes the finite computation. Appendices~\ref{sec:soft} and~\ref{sec:barrier} treat the soft limit and the method limitation. Appendix~\ref{sec:open} states what remains open, and Appendix~\ref{sec:repro} explains how to replay the certificates.
 
 \section{Setting and main result}\label{sec:setting}
 
@@ -105,7 +160,9 @@ In the setting above,
 where $C=\Ccent=\sqrt{41/30}/(2\pi)\approx0.1860593214$ if the branch is centered, and $C=\Ccaus=\sqrt{45/32}/(2\pi)\approx0.1887345454$ if the branch belongs to the causal class. Both constants are smaller than $\sqrt{377/250}/(2\pi)$, which is the constant of~\cite{optimum}, and larger than the scalar constant $\Cinf$.
 \end{theorem}
 
-The ordering $\Cinf<\Ccent<\Ccaus<C_{21}$ is a comparison of explicit numbers. Table~\ref{tab:constants} lists them with their excess over $\Cinf$.
+\paragraph{Proof sketch.} Appendix~\ref{sec:reduction} reduces the stability form to pairwise edge inequalities. Figure~\ref{fig:cascade} shows the two-stage cascade: higher tail modes stabilize the first tail mode, then a per-coordinate reserve supports an exact head test and a reflected cross-term bound for the remaining pairs.
+
+The ordering $\Cinf<\Ccent<\Ccaus<C_{21}$ compares explicit numbers. Table~\ref{tab:constants} lists them with their excess over $\Cinf$, and Figure~\ref{fig:ceilings} shows the same ordering visually.
 
 \begin{table}[t]
 \centering
@@ -123,10 +180,17 @@ $U$ & $\sqrt{6466219/3576050}/(2\pi)$ & $0.2140146706$ & $17.12\%$ \\
 \end{tabular}
 \caption{The scalar constant and the successive coupled-channel ceilings. The first two rows below $\Cinf$ are proved here; the others are from~\cite{predecessor,optimum}.}\label{tab:constants}
 \end{table}
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\linewidth]{figures/ceiling-coefficients.pdf}
+\caption{Equation~\eqref{eq:overview-ceiling} is plotted at the sharp scalar reference $\Cinf=0.1827262478$, centered coefficient $\Ccent=\sqrt{41/30}/(2\pi)=0.1860593214$, and causal Harnack coefficient $\Ccaus=\sqrt{45/32}/(2\pi)=0.1887345454$. Source: exact constants in Table~\ref{tab:constants}, \texttt{paper/main.tex}; plotted model ceilings, not measurements.}\label{fig:ceilings}
+\end{figure}
 
 \begin{remark}
 For a single channel the sharp bound $\kB\Tlin<\Cinf\sqrt\rho$ with arbitrary bounded energy-dependent density of states is already known~\cite{finite}. For coupled channels with energy-independent density of states the bound $\kB\Tlin\le\Cinf\sqrt\rho$ is proved in the supplement to~\cite{predecessor}. Theorem~\ref{thm:main} concerns the remaining case in which the channels differ and the densities of states depend on energy.
 \end{remark}
+\clearpage
+\appendix
 
 \section{Reduction to an edge inequality}\label{sec:reduction}
 
@@ -165,7 +229,7 @@ The constants of the theorem are slightly larger than $C_*$, and the difference 
 1-\frac{1-317/1000}{1-19/60}=\frac1{2050},\qquad
 1-\frac{1-119/400}{1-19/64}=\frac1{1125}.
 \]
-At every $\tau$ with $(2\pi\tau)^2\ge2(1-d)\rho$, where $d$ stands for $d_{\rm cent}$ or $d_{\rm caus}$, the bracket in the previous display is at least $1-(1-\dstar)R'/((1-d)\rho)$, and letting $R'\downarrow\rho$ gives $Q(v)\ge\frac1{2050}\sum_x\eta_x\|g_x\|^2$ in the centered case and $Q(v)\ge\frac1{1125}\sum_x\eta_x\|g_x\|^2$ in the causal case. In the Hilbert-space norm of the pairing problem, $\sum_x\eta_x\|(s_xb_x)^{1/2}v_x\|^2$, one has $s_{n,x}\le w_n+R(\tau)\le(1+R(\tau))w_n$, so this norm is at most $(1+R(\tau))\sum_x\eta_x\|g_x\|^2$. The symmetrised stability operator is therefore bounded below by $[2050(1+R(\tau))]^{-1}$, respectively $[1125(1+R(\tau))]^{-1}$. A positive lower bound at every temperature $\tau\ge C\sqrt\rho/\kB$ means that no negative direction exists there. Since $R(\tau)$ is finite at each such $\tau$, this proves $\kB\Tlin<C\sqrt\rho$.
+At every $\tau$ with $(2\pi\tau)^2\ge2(1-d)\rho$, where $d$ stands for $d_{\rm cent}$ or $d_{\rm caus}$, the bracket in the previous display is at least $1-(1-\dstar)R'/((1-d)\rho)$, and letting $R'\downarrow\rho$ gives $Q(v)\ge\frac1{2050}\sum_x\eta_x\|g_x\|^2$ in the centered case and $Q(v)\ge\frac1{1125}\sum_x\eta_x\|g_x\|^2$ in the causal case. In the Hilbert-space norm of the pairing problem, $\sum_x\eta_x\|(s_xb_x)^{1/2}v_x\|^2$, one has $s_{n,x}\le w_n+R(\tau)\le(1+R(\tau))w_n$, so this norm is at most $(1+R(\tau))\sum_x\eta_x\|g_x\|^2$. The symmetrised stability operator is therefore bounded below by $[2050(1+R(\tau))]^{-1}$, respectively $[1125(1+R(\tau))]^{-1}$. A positive lower bound at every temperature $\tau\ge C\sqrt\rho$ means that no negative direction exists there. Since $R(\tau)$ is finite at each such $\tau$, this proves $\kB\Tlin<C\sqrt\rho$.
 \end{proof}
 
 All the work therefore lies in Proposition~\ref{prop:edge}.
@@ -364,9 +428,9 @@ The first program uses the symmetry $r\leftrightarrow r^{-1}$ to reduce to $[1,3
 
 The second program was written separately, does not import the first, and uses a different rationalisation and an unreduced head square. It does not use the symmetry. It covers the full domain $[1/3,3]\times[0,1/2]$, of area $4/3$, by four-way subdivision, and reaches depth $9$ with $245$ leaves for the causal class and $287$ for the centered class. It also checks $72$ exact $6\times6$ trial forms, with frequencies $0,1,2$ on each side, retaining $21$ opposing normal-weight modes ($0\le m\le20$) in the diagonal entries, by exact Schur elimination, together with a guard that rejects an indefinite $6\times6$ block. These forms are a supplementary sample and do not replace the infinite-frequency estimate above.
 
-Where the margin is smallest, at the balanced small-$t$ corner $r\approx1$, $t\approx0$, the determinant slack $2t_{\rm lo}(1+t_{\rm lo})\Phi_X^{\rm lo}\Phi_Y^{\rm lo}+g_{\rm lo}-2$ is still positive, as Table~\ref{tab:slack} shows. With the sub-intervals counted from zero, the tightest leaf occurs at the head sub-box $I_6\times I_5=[23/25,47/50]\times[9/10,23/25]$ for $\dstar=317/1000$, at $I_7\times I_5=[47/50,24/25]\times[9/10,23/25]$ for $d=19/60$, and at $I_3\times I_3=[17/20,22/25]\times[17/20,22/25]$ for both causal reserves.
+Where the margin is smallest, at the balanced small-$t$ corner $r\approx1$, $t\approx0$, the determinant slack $2t_{\rm lo}(1+t_{\rm lo})\Phi_X^{\rm lo}\Phi_Y^{\rm lo}+g_{\rm lo}-2$ is still positive, as Table~\ref{tab:slack} shows.
 
-\begin{table}[t]
+\begin{table}[H]
 \centering
 \begin{tabular}{@{}lcccc@{}}
 \hline
@@ -380,6 +444,8 @@ causal, $d=19/64$ & $[131/128,\,33/32]$ & $[0,\,1/256]$ & $I_3\times I_3$ & $0.0
 \end{tabular}
 \caption{Tightest certified leaf of the primary covering of $[1,3]\times[0,1/2]$ for each class and reserve.}\label{tab:slack}
 \end{table}
+
+With the sub-intervals counted from zero, the tightest leaf occurs at the head sub-box $I_6\times I_5=[23/25,47/50]\times[9/10,23/25]$ for $\dstar=317/1000$, at $I_7\times I_5=[47/50,24/25]\times[9/10,23/25]$ for $d=19/60$, and at $I_3\times I_3=[17/20,22/25]\times[17/20,22/25]$ for both causal reserves.
 
 Finite Lean~4 lemmas (version 4.35.0) check the algebraic identities on which the arithmetic relies: the head square and the head determinant in the form of Lemma~\ref{lem:head} (\texttt{head\us square}, \texttt{decoupled\us head\us criterion}), the reflected-tail decomposition (\texttt{reflected\us tail\us decomposition}), the width difference of the cascade (\texttt{cascade01\us width\us diff}), the two transfer identities and the two completion numerators (\texttt{stage0\us transfer\us identity}, \texttt{stage1\us transfer\us identity}, \texttt{stage0\us completion\us numerator}, \texttt{stage1\us completion\us numerator}), and the exact budgets and ceilings (\texttt{exact\us budgets\us and\us ceilings}), which include the exterior-region arithmetic and the chain $41/30<45/32<377/250<413/250$. The rational inequalities are decided in Lean by compiled evaluation (\texttt{native\us decide}). Lean does not formalise the infinite operator, the branch-and-bound loop, or the analytic facts about Harnack inequalities and Poisson convexity. Those are proved on paper above, and the reader should treat the computation as certifying the finite part of the argument only.
 

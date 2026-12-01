@@ -5,13 +5,34 @@ Davis Rens
 SuperMatics Inc.  
 ORCID: [0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
-For reciprocal multichannel linearized Eliashberg models with bounded, energy-dependent channel densities of states, the paper proves
+Corresponding email: [davisrens@gmail.com](mailto:davisrens@gmail.com)
+
+## Overview
+
+The paper asks whether unequal, energy-dependent channel densities can raise the linear pairing onset above the sharp single-channel ceiling. For finite channels with bounded densities, energy-independent radial vertices, reciprocal nonnegative glue of finite positive moment norm, positive reflected normal branches, and the stated normal-kernel conditions, it proves ceilings 1.82% above the scalar reference for centered branches and 3.29% above it for a broader causal Harnack class. The centered class assumes even densities and a width cone; the broader causal class uses Harnack bounds and contains the centered class. The pointwise row bound may depend on the tested temperature, so no uniform-in-temperature bound is assumed; this is a bound on the model's normal-branch linear instability, not a material transition temperature. The proof-route schematic and exact-coefficient plot summarize the proof, not measurements; vertex corrections and competing orders are outside scope, and no material or synthesis claim is made.
+
+![Two-stage frequency-pair cascade with the coordinate reserve retained](paper/figures/cascade-schematic.png)
+
+![Scalar reference and centered and causal ceilings](paper/figures/ceiling-coefficients.png)
+
+The schematic follows the proof structure in Appendix A; the plotted coefficients are the exact values in Table 2 of `paper/main.tex`. Both figures summarize the model and proof, not material data.
+
+| Result | Conditions | Status | Paper location |
+|---|---|---|---|
+| $k_B T_{\rm lin}<C\sqrt{\rho}$; centered $C=\sqrt{41/30}/(2\pi)\approx0.1860593214$; causal $C=\sqrt{45/32}/(2\pi)\approx0.1887345454$ | Finite channel set; positive $\eta_x$; measurable $0\le N_x(\xi)\le N_{\max,x}=\eta_x$; energy-independent radial vertices.<br>Glue: reciprocal nonnegative measures $d\mathfrak m_{xy}(E)=d\mathfrak m_{yx}(E)$ on $E\in(0,\infty)$; moment matrix $\mathcal M_{xy}=\int d\mathfrak m_{xy}$ acting on $\ell^2(\eta)$, with $0<\rho=\|\mathcal M\|<\infty$.<br>Branch: actual positive reflected solution of the matched imaginary-axis normal equation; every normal-kernel row, including zero transfer, has finite $R(\tau)$ at each tested $\tau$, not necessarily uniformly.<br>Allowed modifications: odd-folded nonnegative normal excess; bounded pairing kernel entrywise dominated by the nonnegative attractive envelope; harmless positive semidefinite static pairing-only subtraction; any symmetry reduction preserves the normal propagator and envelope sector.<br>All $n,m\ge0$, $w_n=2n+1$, and $s_{n,x}\ge w_n$. Centered: even $N_x$, $\ell_{n,x}=0$, $s_{n,x}/w_n$ nonincreasing, and $w_ns_{n,x}$ nondecreasing.<br>Causal class (no evenness or width-cone assumption): $F_x=g_x\circ Z_x$, with $g_x$ the normalized-DOS Herglotz transform (real subtraction if needed) and $Z_x$ mapping the upper half-plane into itself; $0\le b_{m,x}\le1$ and for each $m\ge1$, $b_{0,x}/w_m\le b_{m,x}\le w_mb_{0,x}$ and $w_mb_{0,x}-(w_m-1)\le b_{m,x}\le(b_{0,x}+w_m-1)/w_m$.<br>$T_{\rm lin}$ is the supremum of temperatures with a negative linearized pairing stability-form direction on such a branch, or zero if none. | proved | Theorem 1 |
+| Finite proof checks | Exact rational covers and finite Lean identities only; not the infinite operator estimates | certified | Appendix C |
+| Soft-limit formula $k_B T_{\rm lin}^{\varepsilon}/\sqrt{\rho}\to C_\infty\sqrt{\mathbf1^\top J\mathbf1/(d\rho)}$; equals $C_\infty$ iff $J\mathbf1=\rho\mathbf1$, strictly smaller otherwise; no finite-$\varepsilon$ equality or uniform-bandwidth bound is asserted | $d\ge2$ counting-measure channels; fixed reciprocal nonnegative positive-energy measures with finite $J=\int d\mathfrak m$, $L=\int e^{-2}d\mathfrak m$, and $\rho=\|J\|$; connected positive off-diagonal graph of $J$; matched normal and pairing kernels without instantaneous term; centered even boxes $W_x^\varepsilon=\omega_x\varepsilon^{-p}$ with $\omega_x>0$, $p>1$; rescale each boson energy by $\sqrt\varepsilon$ at fixed moment weight | conditional | Appendix D |
+| 160-entry witnesses at $t=10^{-6}$ force $C_{\rm route}>0.185411$ for centered weights and $>0.188201$ on the Harnack relaxation only; method floors, not onset lower bounds | Finite-support route for $t,r>0$; centered admissible weights and Harnack relaxation, not actual causal branches | proved | Appendix E |
+| Sharp coupled-channel endpoint | Unequal, energy-dependent channel densities; no endpoint proof closes the open case | open | Appendix F |
+
+The theorem concerns reciprocal multichannel linearized Eliashberg models with bounded, energy-dependent channel densities of states and has the form:
 
 `k_B T_lin < C sqrt(rho)`.
 
-Here `rho` is the norm of the glue moment matrix, `C = sqrt(41/30)/(2*pi)` on the centered normal class, and `C = sqrt(45/32)/(2*pi)` on the causal Harnack class specified in the manuscript. The constants are upper bounds, not claimed sharp. The result concerns a reduced model's normal-branch linear instability. It does not bound a general many-body transition temperature and makes no material, synthesis, or measurement claim.
+Here `rho` is the operator norm of the glue-moment matrix. The proved coefficients are `C = sqrt(41/30)/(2*pi)` for centered branches and `C = sqrt(45/32)/(2*pi)` for the causal Harnack class; the sharp scalar reference is `0.1827262478`. These are upper bounds for the stated model classes, not claimed sharp constants or measured material transition temperatures.
 
-Section 7 proves a limitation of the edge-wise reserve method on the paper's weight classes. Its best possible constant exceeds 0.185411 on the centered class and 0.188201 on the Harnack relaxation. These are method floors, not physical transition-temperature lower bounds. The second floor concerns the relaxation, not actual causal branches. Full multichannel self-consistency may evade this obstruction; the sharp scalar endpoint for unequal channel densities of states remains open.
+
+Appendix E proves a limitation of the edge-wise reserve method on the paper's weight classes. Its best possible constant exceeds 0.185411 on the centered class and 0.188201 on the Harnack relaxation. These are method floors, not physical transition-temperature lower bounds. The second floor concerns the relaxation, not actual causal branches. Full multichannel self-consistency may evade this obstruction; the sharp scalar endpoint for unequal channel densities of states remains open.
 
 ## Paper and replay
 
@@ -40,7 +61,7 @@ The base Arb interval replay at 192 bits must exit 0 and print `ALL CHECKS PASSE
 
 `replay/SOURCE-PINS.json` checks all 15 frozen members; six inherited proof pins are also checked internally. `ADMITTED.sha256` records the pre-publication manuscript and replay snapshot, whose manuscript predates the three release-link metadata additions and bibliography line-wrapping adjustment. `MANIFEST.sha256` hashes every release source file except itself. The frozen replay README retains a historical `../main.tex` path; the released manuscript is under `paper/`.
 
-Build the paper with `tectonic --keep-logs main.tex` from `paper/`. CI checks a warning-free 15-page build and the ORCID, paper DOI, supplement DOI and repository links. The released PDF is deposited separately; the ZIP is the exact single-root source commit created with `git archive`.
+Build the paper with `tectonic --keep-logs main.tex` from `paper/`. CI checks a warning-free 18-page build and the ORCID, paper DOI, supplement DOI and repository links. The released PDF is deposited separately; the ZIP is the exact single-root source commit created with `git archive`.
 
 ## Review status and limitations
 

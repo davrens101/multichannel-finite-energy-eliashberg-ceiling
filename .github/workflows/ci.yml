@@ -83,7 +83,7 @@ jobs:
           tectonic --keep-logs main.tex
           if grep -nE 'Overfull|Underfull|Undefined|Warning|Citation.*undefined|There were' main.log; then exit 1; fi
           pdfinfo main.pdf > info.txt
-          grep -qE '^Pages: +15$' info.txt
+          grep -qE '^Pages: +18$' info.txt
           pdfinfo -url main.pdf > urls.txt
           grep -qF 'https://orcid.org/0000-0001-5839-5197' urls.txt
           grep -qF 'https://doi.org/10.5281/zenodo.24380829' urls.txt
