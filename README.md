@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/multichannel-finite-energy-eliashberg-ceiling; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24380829>
+
 # Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches
 Research record: [Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches](https://supermatics.io/research/multichannel-finite-energy-eliashberg-ceiling).
 
