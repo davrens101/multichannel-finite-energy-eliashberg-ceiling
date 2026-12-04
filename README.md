@@ -1,12 +1,14 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/multichannel-finite-energy-eliashberg-ceiling; archived copy with full history. Licence unchanged.
+Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
+
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
 
 Zenodo: <https://doi.org/10.5281/zenodo.24380829>
 
 # Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches
-Research record: [Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches](https://supermatics.io/research/multichannel-finite-energy-eliashberg-ceiling).
+Research record: [Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches](https://doi.org/10.5281/zenodo.24380829).
 
 Davis Rens  
-SuperMatics Inc.  
+SuperMatics (acquired 2026)  
 ORCID: [0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
 Corresponding email: [davisrens@gmail.com](mailto:davisrens@gmail.com)

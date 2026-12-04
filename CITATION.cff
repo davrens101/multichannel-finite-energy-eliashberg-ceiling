@@ -4,12 +4,12 @@ title: "Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichan
 type: software
 version: 1.0.0
 doi: 10.5281/zenodo.24380827
-url: https://supermatics.io/research/multichannel-finite-energy-eliashberg-ceiling
-repository-code: https://github.com/SuperMatics-Inc/multichannel-finite-energy-eliashberg-ceiling
+url: https://doi.org/10.5281/zenodo.24380829
+repository-code: https://github.com/davrens101/multichannel-finite-energy-eliashberg-ceiling
 authors:
   - family-names: Rens
     given-names: Davis
-    affiliation: SuperMatics Inc.
+    affiliation: SuperMatics (acquired 2026)
     orcid: https://orcid.org/0000-0001-5839-5197
 license: MIT
 preferred-citation:
@@ -19,5 +19,5 @@ preferred-citation:
   authors:
     - family-names: Rens
       given-names: Davis
-      affiliation: SuperMatics Inc.
+      affiliation: SuperMatics (acquired 2026)
       orcid: https://orcid.org/0000-0001-5839-5197
