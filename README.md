@@ -1,10 +1,11 @@
-Maintained by Davis Rens (author). Archived copy with full history. Licence unchanged.
-
-Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
-
-Zenodo: <https://doi.org/10.5281/zenodo.24380829>
-
 # Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches
+
+Verify rational certificates and sharpness checks for the stated multichannel Eliashberg bounds.
+
+**Preprint, sole author: Davis Rens.** Lean covers the finite core only.
+
+[Paper and replay](#paper-and-replay)
+
 Research record: [Moment-norm ceilings √(41/30)/(2π) and √(45/32)/(2π) for multichannel Eliashberg branches](https://doi.org/10.5281/zenodo.24380829).
 
 Davis Rens  
@@ -76,3 +77,7 @@ This preprint has not been peer reviewed. AI agents generated the proofs, certif
 The analytic theorem is proved in the manuscript under its explicit hypotheses. Exact rational and Arb interval replays certify finite inequalities and closure data. Lean checks finite polynomial identities and rational budgets; it does not formalize the infinite operator, Harnack or Poisson inequalities, the width cone, soft-limit locking, or the method-barrier infinite-tail argument. Historical proof-note labels remain unchanged for byte custody.
 
 The paper and manuscript are licensed under CC BY 4.0. The replay code, Lean file, proof notes and repository infrastructure are licensed under MIT. Do not enable Zenodo's GitHub integration for this repository; the linked supplement already provides its DOI.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
+
+Files edited after release (README.md, CITATION.cff and the CI workflow) are excluded from manifest checks.
